@@ -6,11 +6,11 @@ Stage 3 MVP
 Section S2
 Idea 14
 
-GymPulse Pro helps gym staff keep a membership register, maintain a price list and record subscriptions and renewals. A subscription connects a member to a plan and a user account. It records the dates, amount paid and current status so staff can review the transaction later.
+GymPulse Pro helps gym receptionists and desk staff maintain a membership register, manage a price list, and record subscriptions and renewals. A subscription connects a member to a plan and a user account. It records the dates, amount paid and current status so staff can review the transaction later.
 
 ## how it works
 
-React: React Router and Axios , Render lists and forms, navigate between screens, send API requests and show validation messages.
+React: React Router and Axios, Render lists and forms, navigate between screens, send API requests and show validation messages.
 Laravel API : Authenticate requests with Sanctum, validate input with Form Requests, handle CRUD in controllers and format JSON with API Resources.
 MySQL: Store records, resolve relationships and enforce foreign keys. Migrations define the schema.
 
@@ -22,8 +22,8 @@ Use PHP 8.3 or later with PDO MySQL, Composer, a Node.js version compatible with
 
 1. Prepare an empty database
 
-use command "php artisan migrate "to let laravel create own tabels and my tabels i created it in migration files
-we will talk about additional tabels in next sections
+Use the command "php artisan migrate "to let Laravel create its own tables and the tables I created in migration files
+We'll talk about additional tables in the next sections
 
 ### 2. configure the API
 
@@ -41,12 +41,12 @@ DB_PASSWORD=your_database_password
 
 Open a second terminal at the project root.
 
-Set the API origin in frontend/.env . The Axios client in src/axios/axiosClint.js appends /api to this value.
+Set the API origin in frontend/.env. The Axios client in src/axios/axiosClint.js appends /api to this value.
 
 VITE_API_BAsE_URL=http://localhost:8000
 
-to run project in local server use command : npm run dev
-this command used in fronend folder to run react/vite side
+to run the project in local server use "npm run dev" command
+(npm run dev) is used in frontend folder to run react/vite side
 
 ## database design
 
@@ -55,7 +55,7 @@ The MVP has **four business tables**. Laravel supplies the starting migration fo
 users : name, email, password Stores application accounts. The User API omits the password.
 members : name_full, phone, join_date, expiry_date, status Stores gym members. The expiry date may be empty.
 plans : name_plan, duration_days, price_amount, status Defines plans with a positive duration, a nonnegative price and an Active or Inactive status.
-subscriptions : member_id, plan_id, user_id, type, start_date, end_date, amount_paid, status Records a New, Renewal, Freeze or Cancel transaction.
+subscriptions: member_id, plan_id, user_id, type, start_date, end_date, amount_paid, status Records a New, Renewal, Freeze or Cancel transaction.
 
 Each member, plan can have many subscriptions. Each subscription belongs to one record from each parent table. The form displays names and submits the corresponding IDs. A user account identifies an application user. A member identifies the person receiving gym services.
 
@@ -65,13 +65,13 @@ Laravel creates its migration history table when migrations are initialized. The
 
 migrations: Laravel migration system Migration names and batch numbers used to track schema changes.
 password_reset_tokens Default users migration Temporary password reset records.
-sessions : Default users migration Session data when the database session driver is used.
+sessions: Default users migration Session data when the database session driver is used.
 cache : Default cache migration Cached values and expiration times for database caching.
-cache_locks : Default cache migration Lock owners and expiry times for coordinating concurrent work.
+cache_locks: Default cache migration Lock owners and expiry times for coordinating concurrent work.
 jobs : Default jobs migration Queued work waiting for a database queue worker.
 job_batches : Default jobs migration Progress and failure counts for groups of queued jobs.
-failed_jobs : Default jobs migration Failure details for queued work that exhausted its retries.
-personal_access_tokens : Sanctum migration Hashed API tokens, abilities and related metadata for token authentication.
+failed_jobs: Default jobs migration Failure details for queued work that exhausted its retries.
+personal_access_tokens: Sanctum migration Hashed API tokens, abilities and related metadata for token authentication.
 
 These tables support the framework and authentication they do not add business modules to the MVP.
 
